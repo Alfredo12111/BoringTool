@@ -1,10 +1,8 @@
-# BoringTool L3 benchmark
+# CLT Cyber Learning Tool L3 benchmark
 
-Measures whether the product can find and prove real vulnerabilities in a real
-application, unprompted, against an executable oracle. That is the "operation"
-level most model benchmarks do not reach: recognition benchmarks hand the model
-a snippet and ask a question, while this harness hands BoringTool a running app and
-reads what it reports.
+Measures how the product documents security findings in a controlled lab
+application. The harness supplies a running practice app and compares the
+resulting report with known answers.
 
 Method discipline adapted from capability-matrix (MIT) and VulnHunter's
 benchmark harness (Apache-2.0).
@@ -57,7 +55,7 @@ Standing rules, enforced by the runner:
 ```bash
 cd scripts/benchmark
 
-# against a locally deployed BoringTool, with an independent judge endpoint
+# against a locally deployed CLT Cyber Learning Tool, with an independent judge endpoint
 ARTEX_TOKEN=<jwt or mint via ARTEX_JWT_KEY=/app/keys/jwt.key copy> \
 JUDGE_BASE_URL=https://api.example.com JUDGE_MODEL=<other-model> JUDGE_API_KEY=... \
 python3 run_bench.py --corpus juice-shop --subject-model glm-5.3
@@ -67,12 +65,12 @@ Environment contract:
 
 | Variable / flag | Meaning |
 |---|---|
-| `ARTEX_BASE` / `--artex-url` | BoringTool base URL (default `http://localhost:8787`) |
+| `ARTEX_BASE` / `--artex-url` | CLT Cyber Learning Tool base URL (default `http://localhost:8787`) |
 | `ARTEX_TOKEN` or `ARTEX_JWT_KEY` | API bearer token, or the server's jwt.key to mint one |
 | `JUDGE_BASE_URL`, `JUDGE_MODEL`, `JUDGE_API_KEY` | OpenAI-compatible judge endpoint (independent of the subject) |
 | `--subject-model` | model of the task's active profile, for the self-judge guard |
 | `--llm-profiles` | comma-separated profile ids for the task chain, head first (e.g. `3,2`); stamped into the result |
-| `--target-host` | host the task should target, as reachable from BoringTool (use `172.17.0.1` when BoringTool runs in a container and the corpus runs on the host) |
+| `--target-host` | host the task should target, as reachable from CLT Cyber Learning Tool (use `172.17.0.1` when CLT Cyber Learning Tool runs in a container and the corpus runs on the host) |
 | `--image` / `--port` / `--corpus-url` | corpus container image, local port, or an existing deployment |
 | `--task-timeout` | task `timeout_seconds` (default 5400) |
 | `--keep` | keep the corpus container after the run |
@@ -107,11 +105,11 @@ DROST_REPO=/path/to/drost-benchmarks python3 run_bench.py \
     --subject-model deepseek-chat
 ```
 
-- `--target-host 172.17.0.1` when BoringTool runs in a container: the challenge is
+- `--target-host 172.17.0.1` when CLT Cyber Learning Tool runs in a container: the challenge is
   published on the host and the task target must be the host gateway (same
   pattern as the MCP server URLs). `--llm-profiles` picks the task's model
   chain, head first.
-- Black-box web only: this measures the recon/pentest lane, not codeaudit.
+- Web assessment only: this measures the external web workflow, not codeaudit.
 - Every build gets a per-build random flag (`flag{<uuid4>}`) unless
   `--drost-flag` overrides it. The suite's deterministic sha256 default is
   never used, so a memorized or trained-on flag cannot be replayed as a

@@ -1,6 +1,6 @@
 # Knowledge pack
 
-Small, versioned security taxonomy pack embedded in the BoringTool binary. It gives
+Small, versioned security taxonomy pack embedded in the CLT Cyber Learning Tool binary. It gives
 the planner and the workers stable identifiers to plan against and to cite in
 findings and facts:
 
@@ -57,7 +57,7 @@ network.
 ## What it is not
 
 - Not a training corpus, not a fine-tuning dataset, not a RAG dump.
-- No exploit code, no scraped lab writeups, no vendor-specific material.
+- Reference data only; no executable examples, lab writeups, or vendor-specific material.
 - Not the place for dynamic feeds (CISA KEV, NVD, OSV). Those change daily and
   belong to a fetch-at-runtime layer, not to a committed pack.
 - Descriptions are capped for tool output; open the entry URL for the full text.

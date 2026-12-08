@@ -34,7 +34,7 @@ Exit codes: `0` submit-ready, `2` gaps found, `3` reviewer not trusted
 | Check | What it enforces |
 |---|---|
 | eligibility | class is in the rules' accepted list and not in the rejected list (cites both) |
-| poc_remote | reproduction is a remote attacker over HTTP, not server-side access |
+| poc_remote | reproduction uses external HTTP access rather than server-side access |
 | reproduction | a third party can follow it; requests complete; expected vs actual stated |
 | impact_measured | quantified with denominator or a demonstrated outcome, not adjectives |
 | consolidation | one finding per report; same-type findings consolidated |

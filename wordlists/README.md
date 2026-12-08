@@ -1,4 +1,4 @@
-# BoringTool bundled ffuf wordlists
+# CLT Cyber Learning Tool bundled ffuf wordlists
 
 Small, curated, offline-first wordlists so `ffuf` works out of the box in every
 deployment (Docker image, release zip, local checkout) without downloading
@@ -16,8 +16,8 @@ When running locally (no Docker), the same files are at `./wordlists/`.
 
 ## Image footprint and licenses
 
-The 4 wordlists are bundled with BoringTool (not redistributed
-third-party files) and are licensed under **AGPL-3.0** (same as BoringTool):
+The 4 wordlists are bundled with CLT Cyber Learning Tool (not redistributed
+third-party files) and are licensed under **AGPL-3.0** (same as CLT Cyber Learning Tool):
 
 | File | Entries | Size (bytes) | License | Source |
 |---|---:|---:|---|---|

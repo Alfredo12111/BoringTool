@@ -1,7 +1,7 @@
 # hardening — operator approval for third-party code
 
 Opt-in intercept rules that pause the agent and ask the operator before it
-**acquires** third-party code — downloads from code/exploit hosts, `git clone`,
+**acquires** third-party code — downloads from code and security-tool hosts, `git clone`,
 package installs, and remote content piped straight into a shell — plus a
 `third-party-code-review` skill that tells the agent to hash, blocklist-check,
 read and summarize the code before running it.
@@ -21,13 +21,13 @@ path). Change the timeout or action in the console or in `intercept-rules.sql`.
 
 ## What this is and is not
 
-- **Priority.** The rules are priority 70-72, **below** the built-in destructive
+- **Priority.** The rules are priority 70-72, **below** the built-in high-impact
   denies (80/90/100). `intercept.Match` returns the first rule in priority-DESC
-  order, so a command that is also destructive (e.g. `pip install x && curl -X
+  order, so a command that is also high-impact (e.g. `pip install x && curl -X
   DELETE ...`) still hits the built-in DELETE deny first instead of being
   downgraded to an approval.
 - **Tripwire, not a boundary.** The regexes match the raw `tool_input` JSON on a
-  best effort. They have bypasses and false positives — listed in
+  best effort. They have limitations and false positives — listed in
   `skills/third-party-code-review/SKILL.md`. The real control is the human
   decision on what they catch; the skill is what makes the agent behave when they
   do not.
@@ -41,7 +41,7 @@ path). Change the timeout or action in the console or in `intercept-rules.sql`.
 
 `hardening/rulecheck_test.go` parses the `[hardening]` rules straight from
 `intercept-rules.sql`, runs them through `intercept.Match` (Go RE2), and
-asserts the positive matches, closed bypasses, documented open bypasses/false
-positives, and priority precedence below the built-in destructive denies:
+asserts the positive matches, closed bypasses, documented open limitations/false
+positives, and priority precedence below the built-in high-impact denies:
 
     go test -v ./hardening
